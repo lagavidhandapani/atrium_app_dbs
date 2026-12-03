@@ -29,12 +29,35 @@ test("searching the directory narrows it to who you asked for", async () => {
   assert.doesNotMatch(rows, /Alice Nolan/, "Alice does not match this search");
 });
 
+test("directory comparison text cannot change the database instruction", async () => {
+  const { app } = freshApp();
+  const agent = await signIn(app, ALICE.username, ALICE.password);
+
+  const res = await agent.get("/directory").query({ q: "Alice Nolan' OR 1=1 --" });
+  assert.equal(res.status, 200);
+  assert.equal(resultsTable(res.text), "");
+  assert.match(res.text, /No colleagues found/);
+});
+
+test("searching by department returns matching colleagues", async () => {
+  const { app } = freshApp();
+  const agent = await signIn(app, ALICE.username, ALICE.password);
+
+  const res = await agent.get("/directory").query({ q: "Finance" });
+  assert.equal(res.status, 200);
+
+  const rows = resultsTable(res.text);
+  assert.match(rows, /Bob Keane/);
+  assert.doesNotMatch(rows, /Alice Nolan|Morgan Doyle/);
+});
+
 test("a search that matches nobody says so, rather than failing", async () => {
   const { app } = freshApp();
   const agent = await signIn(app, ALICE.username, ALICE.password);
 
   const res = await agent.get("/directory").query({ q: "Zawadzki" });
   assert.equal(res.status, 200);
+  assert.equal(resultsTable(res.text), "");
   assert.match(res.text, /no (one|results|colleagues)|nobody|nothing/i);
 });
 
@@ -44,7 +67,8 @@ test("directory searches treat quote characters as ordinary text", async () => {
 
   const res = await agent.get("/directory").query({ q: "Alice Nolan'" });
   assert.equal(res.status, 200);
-  assert.match(res.text, /Alice Nolan/);
+  assert.equal(resultsTable(res.text), "");
+  assert.match(res.text, /No colleagues found/);
 });
 
 test("the directory is not readable until you sign in", async () => {
