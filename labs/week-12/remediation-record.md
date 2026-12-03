@@ -1,7 +1,7 @@
 # Week 12 remediation record
 
-Your name:
-Date:
+Your name: Lagavi Dhandapani
+Date: 3 December 2026
 Atrium copy and earlier edits that affect this route:
 
 Fill this in as you work. Keep passwords, session cookie values and full personal
