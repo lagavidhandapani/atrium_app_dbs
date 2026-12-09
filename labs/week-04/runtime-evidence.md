@@ -22,7 +22,8 @@ a full session cookie value.
 - Evidence that ZAP received `/directory?q=Alice` as this account: History shows GET /directory?q=Alice%20Nolan with a 200 OK response. This confirms a successful search, but the query text is “Alice Nolan,” not exactly “Alice” as the lab instructions specify. I still need to visit /directory?q=Alice directly and record that request.
 - Routes reached as this user: /dashboard, /directory, and /directory?q=Alice%20Nolan all appear in the History tab.
 - Routes or states newly reached compared with section 1: The dashboard and directory results were only reachable while signed in. When I sent the same directory request while signed out, it redirected to /login.
-- Active scan target and how I kept login and logout out of it: Not run yet.
+- Active scan target and how I kept login and logout out of it: I ran the active scan on /directory and /directory?q=Alice%20Nolan while signed in as Alice Nolan.
+I used ZAP’s existing authenticated session and selected only the directory routes for the active scan. I did not add or scan any login or logout requests.
 
 ## 3. Scanner alert
 
