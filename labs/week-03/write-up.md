@@ -79,6 +79,8 @@ A control search using text that matches no real record should return zero resul
 a particular set of data and this version of the application. Say what you have
 shown, and be careful not to claim more.
 
+It only shows that the staff directory search can change the SQL query and show all staff records. It does not prove that this problem affects other parts of Atrium or other data.
+
 ## 6. Back to the assistant
 
 The thing you noted in section 2, that you had not verified at the time.
