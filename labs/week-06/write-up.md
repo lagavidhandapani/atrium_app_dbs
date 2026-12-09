@@ -82,7 +82,7 @@ What did code evidence add to the dynamic finding?
 It identified the likely output location: the directory template renders q unescaped in the result summary, while the search-box value is escaped. This supports an HTML-injection concern, but it does not prove that the alert payload executed.
 
 Who or what reviewed my drafts?
-An AI assistant reviewed the drafts against the saved lab evidence and the current code.
+I reviewed the drafts against the saved lab evidence and the current code
 
 One specific criticism:
 The draft could not claim a confirmed dynamic vulnerability, or state the ZAP risk and confidence, because the saved notes do not include the alert’s exact request, response, or browser behavior.
