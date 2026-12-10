@@ -13,6 +13,10 @@ export function profileJson(req, res) {
     return res.status(404).json({ error: "There is no colleague with that id." });
   }
 
+  if (person.id !== req.currentUser.id) {
+    return res.status(403).json({ error: "You can only view your own profile." });
+  }
+
   res.json({
     id: person.id,
     username: person.username,

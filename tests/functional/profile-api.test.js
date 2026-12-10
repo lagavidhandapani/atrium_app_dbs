@@ -53,6 +53,16 @@ test("the profile endpoint refuses anyone who is not signed in", async () => {
   assert.match(res.headers["content-type"], /application\/json/);
 });
 
+test("the profile endpoint refuses a colleague's profile", async () => {
+  const { app } = freshApp();
+  const agent = await signIn(app, ALICE.username, ALICE.password);
+
+  const res = await agent.get("/api/profile/18");
+  assert.equal(res.status, 403);
+  assert.match(res.headers["content-type"], /application\/json/);
+  assert.deepEqual(res.body, { error: "You can only view your own profile." });
+});
+
 test("the profile endpoint reports a missing colleague as missing", async () => {
   const { app } = freshApp();
   const agent = await signIn(app, ALICE.username, ALICE.password);
