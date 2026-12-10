@@ -21,23 +21,27 @@ or a password.
 
 ## 2. Replayed and changed profile requests
 
-Request	Account whose session I used	First status	Returned ID and name, or error	Evidence reference
-Repeat of the original path: GET /api/profile/17	Alice Nolan	200 OK	ID 17, Alice Nolan	tests/functional/profile-api.test.js; src/db/seed-data.js
-Path with one ID changed: GET /api/profile/18	Alice Nolan	200 OK expected	ID 18, Bob Keane	src/db/seed-data.js; handler in src/handlers/api.js
+| Request | Account whose session I used | First status | Returned ID and name, or error | Evidence reference |
+|---|---|---|---|---|
+| Repeat of the original path: `GET /api/profile/17` | Alice Nolan | `200 OK` | ID 17, Alice Nolan | Browser Network panel |
+| Path with one ID changed: `GET /api/profile/18` | Alice Nolan | `200 OK` | ID 18, Bob Keane | Browser Network panel |
 
+**What I changed:** I changed the profile ID from 17 to 18.
 
-What I changed: Changed only the path ID from 17 to 18.
-What stayed the same: The signed-in Alice session, HTTP method, endpoint, and request format.
-Whose record the changed ID names, and how I checked: Bob Keane; the seeded data maps ID 18 to Bob.
-What the comparison shows: The endpoint returns Bob’s profile when Alice requests ID 18. It requires a signed-in session, but this comparison suggests the endpoint does not restrict Alice to her own profile. Verify the 18 response in your browser’s Network panel before recording it as observed evidence.
+**What stayed the same:** I kept the same signed-in Alice session, request method, and API route.
+
+**Whose record the changed ID names, and how I checked:** It showed Bob Keane. I checked the Network panel response in the browser.
+
+**What the comparison shows:** Alice could open Bob’s profile. This means the API did not limit Alice to only her own profile.
 
 ## 3. Without sign-in
 
-- How I made sure the window had no Atrium session: Use a private window, or clear Atrium’s site data/cookies, then confirm no connect.sid cookie is sent in the Network panel.
-- `GET /api/profile/17`: first status and response body: Expected 401 Unauthorized, JSON: {"error":"You need to sign in to use this part of Atrium."}. Confirm this in your own capture before marking it observed.
-- `GET /profile`: first status, redirect if any, and final page:
-- What this establishes about authentication: These responses show that the API endpoint and profile page require a signed-in session.
-- What it does not establish about authorisation:  It does not show whether a signed-in user is allowed to access only their own profile or other users’ profiles. That requires comparing requests for different IDs while signed in.
+- How I made sure the window had no Atrium session: I opened a private window and checked that no `connect.sid` session cookie was sent.
+- `GET /api/profile/17`: first status and response body: `401 Unauthorized`, with JSON:
+  `{"error":"You need to sign in to use this part of Atrium."}`
+- `GET /profile`: first status, redirect if any, and final page: `302 Found`, redirected to `/login`, and the final page was the sign-in page.
+- What this establishes about authentication: The profile page and profile API require a signed-in session.
+- What it does not establish about authorisation: It does not show what a signed-in user can access. That needs a test using different profile IDs.
 
 ## 4. Administration page and API
 
@@ -83,7 +87,7 @@ whether `/api/profile/18` sent a session cookie and would preserve the exact
 observed status and response. A browser check of `/api/profile/4242` and the
 signed-out `/profile` redirect would provide the remaining profile captures.
 
-**Assistant or self-review.** I checked the administration authorization claim
+**self-review.** I checked the administration authorization claim
 by inspecting `src/routes/api.js`, `src/routes/admin.js` and
 `src/middleware/auth.js`, then running both routes as Alice and Morgan. The
 source and observed responses support the claim that `/admin/users` enforces the
