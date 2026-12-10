@@ -56,7 +56,7 @@ Atrium version or copy used: Atrium v0.1.0
 | Use `?` placeholders and bound values | In `searchDirectory` | Keeps the SQL fixed. Name and department searches still work. | Selected |
 | Remove or escape quote characters | Before the SQL command | This may block valid text. It is easy to get wrong. | Rejected |
 
-- Assistant used, if any: I used Copilot to check the code and run tests.
+- Assistant used, if any: I used Copilot to help understand how the directory search moved from the URL through the handler to the SQL query. I also used it to help review the test results
 - One suggestion I changed or rejected, and why: I rejected removing quote
   characters. Search text should be data, not SQL code.
 - Reason for my choice: The current code already uses `?` placeholders and
